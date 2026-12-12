@@ -22,7 +22,14 @@ def find_columns(frame: pd.DataFrame) -> tuple[str, str, str, str, str | None]:
     date_name = next(
         (
             columns[name]
-            for name in ("datetime", "timestamp", "time", "date", "open_time")
+            for name in (
+                "datetime",
+                "timestamp",
+                "time",
+                "time_utc",
+                "date",
+                "open_time",
+            )
             if name in columns
         ),
         None,
